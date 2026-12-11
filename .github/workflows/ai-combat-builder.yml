@@ -1,0 +1,35 @@
+name: Build AI Combat Builder
+
+on:
+  push:
+    paths:
+      - 'AI-Combat-Builder/**'
+      - '.github/workflows/ai-combat-builder.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AI-Combat-Builder
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build mod
+        run: gradle build --no-daemon
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Combat-Builder-1.21.1
+          path: AI-Combat-Builder/build/libs/*.jar
+          if-no-files-found: error
